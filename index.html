@@ -445,4 +445,75 @@
 
       if (!isRecording) {
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const options = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+            ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 }
+            : {};
+          mediaRecorder = new MediaRecorder(stream, options);
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = (event) => {
+            if (event.data.size > 0) audioChunks.push(event.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.readAsDataURL(audioBlob);
+            reader.onloadend = () => {
+              topics[currentTopic].words[currentWordIndex].audio = reader.result;
+              updateBoard();
+              playPronunciation();
+              statusText.innerText = `✅ 「${topics[currentTopic].words[currentWordIndex].truku}」錄音已暫存！完成後按紫色按鈕直接下載 index.html 檔案。`;
+            };
+            stream.getTracks().forEach(track => track.stop());
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          recordBtn.innerText = '⏹️ 停止並儲存錄音';
+          recordBtn.classList.add('recording');
+          statusText.innerText = '🔴 正在錄音中... 請對著麥克風念出單詞！';
+        } catch (err) {
+          alert('無法開啟麥克風，請確認瀏覽器已允許麥克風權限！');
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        recordBtn.innerText = '🔴 重新錄製發音';
+        recordBtn.classList.remove('recording');
+      }
+    }
+
+    function downloadHtmlWithMedia() {
+      const studio = document.getElementById('teacher-studio');
+      const tip = document.getElementById('tip-message');
+      studio.style.display = 'none';
+      tip.innerText = '';
+
+      let rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const updatedTopicsJson = JSON.stringify(topics);
+      rawHtml = rawHtml.replace(
+        /\/\*TOPICS_DATA_START\*\/[\s\S]*?\/\*TOPICS_DATA_END\*\//,
+        `/*TOPICS_DATA_START*/${updatedTopicsJson}/*TOPICS_DATA_END*/`
+      );
+
+      const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      studio.style.display = 'block';
+      alert('✅ 已直接下載完整的 index.html 檔案到你的「下載」資料夾！\n\n請到 GitHub 點擊 Add file ➔ Upload files，直接把下載資料夾裡的 index.html 拖曳上去覆蓋並按 Commit changes 即可！');
+    }
+
+    updateBoard();
+  </script>
+
+</body>
+</html>
