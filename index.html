@@ -19,7 +19,7 @@
       border: 3px solid #B71C1C;
       border-radius: 20px;
       padding: 15px 20px;
-      max-width: 650px;
+      max-width: 680px;
       margin: 0 auto 20px auto;
       box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     }
@@ -40,8 +40,8 @@
       color: #E65100;
     }
     .stars {
-      font-size: 26px;
-      letter-spacing: 5px;
+      font-size: 28px;
+      letter-spacing: 8px;
       margin-top: 4px;
     }
 
@@ -51,43 +51,63 @@
       border: 3px dashed #F9A825;
       border-radius: 20px;
       padding: 22px;
-      max-width: 650px;
+      max-width: 680px;
       margin: 0 auto 25px auto;
     }
+    .word-counter {
+      font-size: 15px;
+      font-weight: bold;
+      color: #6D4C41;
+      margin-bottom: 5px;
+    }
     .truku-text {
-      font-size: 32px;
+      font-size: 38px;
       font-weight: bold;
       color: #B71C1C;
-      margin: 8px 0 4px 0;
+      margin: 8px 0 6px 0;
     }
     .syllable-text {
       font-size: 16px;
       color: #00695C;
       background-color: #E0F2F1;
       display: inline-block;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 20px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .chinese-text {
-      font-size: 20px;
+      font-size: 24px;
+      font-weight: bold;
       color: #333333;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    /* 看板內的互動按鈕 */
+    /* 看板內的互動與切換按鈕 */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
     .action-btn {
       border: none;
       border-radius: 12px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
-      margin: 5px;
       transition: transform 0.1s;
     }
     .action-btn:active {
       transform: scale(0.96);
+    }
+    .btn-nav {
+      background-color: #FF8F00;
+      color: white;
+    }
+    .btn-nav:hover {
+      background-color: #EF6C00;
     }
     .btn-sound {
       background-color: #0288D1;
@@ -104,46 +124,83 @@
       background-color: #1B5E20;
     }
 
-    /* 四個關卡卡片排列區 */
+    /* 快速單詞選單小圓點（方便直接跳到第幾個單詞） */
+    .word-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #D7CCC8;
+    }
+    .pill {
+      background-color: #FFFFFF;
+      border: 1px solid #BCAAA4;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #4E342E;
+    }
+    .pill:hover {
+      background-color: #FFE082;
+    }
+    .pill.current {
+      background-color: #B71C1C;
+      color: #FFFFFF;
+      border-color: #B71C1C;
+      font-weight: bold;
+    }
+
+    /* 三大主題關卡卡片排列區 */
     .card-container {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 15px;
-      max-width: 690px;
+      max-width: 720px;
       margin: 0 auto;
     }
     .card {
       background-color: #FFFFFF;
       border: 3px solid #2E7D32;
       border-radius: 16px;
-      padding: 18px 10px;
+      padding: 20px 12px;
       cursor: pointer;
       box-shadow: 0 4px 8px rgba(0,0,0,0.1);
       transition: transform 0.2s, background-color 0.2s;
-      position: relative;
     }
     .card:hover {
       transform: translateY(-5px);
       background-color: #C8E6C9;
     }
-    /* 已過關的卡片樣式 */
+    .card.active {
+      border-color: #D84315;
+      background-color: #FFF3E0;
+    }
     .card.completed {
       border-color: #FFB300;
       background-color: #FFFDE7;
     }
     .icon {
-      font-size: 40px;
+      font-size: 44px;
       margin-bottom: 8px;
     }
     .card-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: bold;
       color: #1B5E20;
+    }
+    .card-truku {
+      font-size: 14px;
+      color: #B71C1C;
+      margin-top: 3px;
     }
     .badge {
       font-size: 13px;
       color: #757575;
-      margin-top: 5px;
+      margin-top: 8px;
+      font-weight: bold;
     }
   </style>
 </head>
@@ -154,75 +211,178 @@
     <div style="color:#B71C1C;">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
     <h1>太魯閣族語學習島</h1>
     <div class="star-bar">
-      <div id="progress-text">探險集點卡（集滿 4 顆星星過關！）</div>
-      <div class="stars" id="star-display">☆ ☆ ☆ ☆</div>
+      <div id="progress-text">探險集點卡（集滿 3 顆主題星星過關！）</div>
+      <div class="stars" id="star-display">☆ ☆ ☆</div>
     </div>
   </div>
 
   <!-- 中央學習看板 -->
   <div class="board">
-    <div id="lesson-title" style="color:#E65100; font-weight:bold;">👇 請點選下方任一張關卡卡片開始</div>
-    <div id="truku-word" class="truku-text">Embiyax su hug!</div>
-    <div id="syllable-hint" class="syllable-text">音節拼讀：Em-bi-yax su hug!</div>
-    <div id="chinese-word" class="chinese-text">你好嗎？</div>
+    <div id="lesson-title" style="color:#E65100; font-weight:bold; font-size:18px;">第一站：動物（Samat）</div>
+    <div id="word-progress" class="word-counter">單詞 1 / 10</div>
+    <div id="truku-word" class="truku-text">huling</div>
+    <div id="syllable-hint" class="syllable-text">音節拼讀：hu-ling</div>
+    <div id="chinese-word" class="chinese-text">狗</div>
 
+    <div class="btn-row">
+      <button class="action-btn btn-nav" onclick="prevWord()">⬅️ 上一個</button>
+      <button class="action-btn btn-sound" onclick="playPronunciation()">🔊 聽拼讀</button>
+      <button class="action-btn btn-nav" onclick="nextWord()">下一個 ➡️</button>
+    </div>
     <div>
-      <button class="action-btn btn-sound" onclick="playPronunciation()">🔊 聽發音與拼讀</button>
-      <button class="action-btn btn-star" onclick="earnStar()">⭐ 我學會了，領取星星！</button>
+      <button class="action-btn btn-star" onclick="earnStar()">⭐ 這個主題的單詞我都學會了！</button>
     </div>
     <div id="tip-message" style="margin-top:10px; color:#D84315; font-weight:bold; min-height:22px;"></div>
+
+    <!-- 快速跳選單詞列 -->
+    <div class="word-pills" id="word-pills"></div>
   </div>
 
-  <!-- 四大主題關卡卡片區 -->
+  <!-- 三大主題關卡卡片區 -->
   <div class="card-container">
-    <div class="card" id="card-0" onclick="selectStage(0, '第一站：問候村莊', 'Embiyax su hug!', 'Em-bi-yax su hug!', '你好嗎？')">
-      <div class="icon">🏡</div>
-      <div class="card-title">問候村莊</div>
-      <div class="badge" id="badge-0">尚未挑戰</div>
+    <div class="card active" id="card-0" onclick="selectTopic(0)">
+      <div class="icon">🐕</div>
+      <div class="card-title">第一站：動物</div>
+      <div class="card-truku">Samat（10 個單詞）</div>
+      <div class="badge" id="badge-0">學習中</div>
     </div>
 
-    <div class="card" id="card-1" onclick="selectStage(1, '第二站：森林動物', 'Brihut', 'Bri-hut', '松鼠')">
-      <div class="icon">🐿️</div>
-      <div class="card-title">森林動物</div>
+    <div class="card" id="card-1" onclick="selectTopic(1)">
+      <div class="icon">📚</div>
+      <div class="card-title">第二站：物品</div>
+      <div class="card-truku">Qaya（10 個單詞）</div>
       <div class="badge" id="badge-1">尚未挑戰</div>
     </div>
 
-    <div class="card" id="card-2" onclick="selectStage(2, '第三站：自然山林', 'Yayung', 'Ya-yung', '溪流 / 河流')">
-      <div class="icon">🏞️</div>
-      <div class="card-title">自然山林</div>
+    <div class="card" id="card-2" onclick="selectTopic(2)">
+      <div class="icon">🍌</div>
+      <div class="card-title">第三站：植物和水果</div>
+      <div class="card-truku">Qhuni ni hiyi qhuni（10 個單詞）</div>
       <div class="badge" id="badge-2">尚未挑戰</div>
-    </div>
-
-    <div class="card" id="card-3" onclick="selectStage(3, '第四站：美食工坊', 'Idaw', 'I-daw', '米飯 / 食物')">
-      <div class="icon">🍚</div>
-      <div class="card-title">美食工坊</div>
-      <div class="badge" id="badge-3">尚未挑戰</div>
     </div>
   </div>
 
   <script>
-    let currentStage = 0;
-    let completed = [false, false, false, false];
+    // 完整 30 個單詞題庫（來自你的三份單詞表）
+    const topics = [
+      {
+        title: "第一站：動物（Samat）",
+        words: [
+          { truku: "huling", syllable: "hu-ling", chinese: "狗" },
+          { truku: "ngiyaw", syllable: "ngi-yaw", chinese: "貓" },
+          { truku: "babuy", syllable: "ba-buy", chinese: "豬" },
+          { truku: "kacing", syllable: "ka-cing", chinese: "牛" },
+          { truku: "mirit", syllable: "mi-rit", chinese: "羊" },
+          { truku: "rungay", syllable: "ru-ngay", chinese: "猴" },
+          { truku: "qowlit", syllable: "qow-lit", chinese: "鼠" },
+          { truku: "rudux", syllable: "ru-dux", chinese: "雞" },
+          { truku: "qbhni", syllable: "qbh-ni", chinese: "鳥" },
+          { truku: "qsurux", syllable: "qsu-rux", chinese: "魚" }
+        ]
+      },
+      {
+        title: "第二站：物品（Qaya）",
+        words: [
+          { truku: "patas", syllable: "pa-tas", chinese: "書" },
+          { truku: "ppatas", syllable: "ppa-tas", chinese: "筆" },
+          { truku: "ssrus", syllable: "ss-rus", chinese: "橡皮擦" },
+          { truku: "tluan", syllable: "tlu-an", chinese: "桌子" },
+          { truku: "tleengan", syllable: "tle-e-ngan", chinese: "椅子" },
+          { truku: "pila", syllable: "pi-la", chinese: "錢" },
+          { truku: "lukus", syllable: "lu-kus", chinese: "衣服" },
+          { truku: "bubung", syllable: "bu-bung", chinese: "雨傘" },
+          { truku: "qnawal rngagan", syllable: "qna-wal rnga-gan", chinese: "電話" },
+          { truku: "qurug", syllable: "qu-rug", chinese: "球" }
+        ]
+      },
+      {
+        title: "第三站：植物和水果（Qhuni ni hiyi qhuni）",
+        words: [
+          { truku: "phpah", syllable: "ph-pah", chinese: "花" },
+          { truku: "spriq", syllable: "sp-riq", chinese: "草" },
+          { truku: "qhuni", syllable: "qhu-ni", chinese: "樹" },
+          { truku: "rnabaw", syllable: "rna-baw", chinese: "葉子" },
+          { truku: "bunga", syllable: "bu-nga", chinese: "地瓜" },
+          { truku: "sqmu", syllable: "sq-mu", chinese: "玉米" },
+          { truku: "payay", syllable: "pa-yay", chinese: "稻子" },
+          { truku: "blbul", syllable: "bl-bul", chinese: "香蕉" },
+          { truku: "mami", syllable: "ma-mi", chinese: "橘子" },
+          { truku: "sibus", syllable: "si-bus", chinese: "甘蔗" }
+        ]
+      }
+    ];
 
-    // 切換關卡
-    function selectStage(index, title, truku, syllable, chinese) {
-      currentStage = index;
-      document.getElementById('lesson-title').innerText = title;
-      document.getElementById('truku-word').innerText = truku;
-      document.getElementById('syllable-hint').innerText = '音節拼讀：' + syllable;
-      document.getElementById('chinese-word').innerText = chinese;
+    let currentTopic = 0;
+    let currentWordIndex = 0;
+    let completed = [false, false, false];
+
+    // 更新中央看板與下方快速選單
+    function updateBoard() {
+      const topic = topics[currentTopic];
+      const word = topic.words[currentWordIndex];
+      document.getElementById('lesson-title').innerText = topic.title;
+      document.getElementById('word-progress').innerText = `單詞 ${currentWordIndex + 1} / ${topic.words.length}`;
+      document.getElementById('truku-word').innerText = word.truku;
+      document.getElementById('syllable-hint').innerText = '音節拼讀：' + word.syllable;
+      document.getElementById('chinese-word').innerText = word.chinese;
       document.getElementById('tip-message').innerText = '';
+
+      // 產生 10 個單詞的快速跳選小標籤
+      const pillsContainer = document.getElementById('word-pills');
+      pillsContainer.innerHTML = '';
+      topic.words.forEach((w, idx) => {
+        const pill = document.createElement('span');
+        pill.className = 'pill' + (idx === currentWordIndex ? ' current' : '');
+        pill.innerText = `${idx + 1}. ${w.truku}`;
+        pill.onclick = () => {
+          currentWordIndex = idx;
+          updateBoard();
+        };
+        pillsContainer.appendChild(pill);
+      });
     }
 
-    // 播放提示音效並顯示拼讀引導
+    // 切換主題關卡
+    function selectTopic(topicIndex) {
+      currentTopic = topicIndex;
+      currentWordIndex = 0;
+      
+      for (let i = 0; i < topics.length; i++) {
+        document.getElementById('card-' + i).classList.remove('active');
+        if (!completed[i] && document.getElementById('badge-' + i).innerText === '學習中') {
+          document.getElementById('badge-' + i).innerText = '尚未挑戰';
+        }
+      }
+      document.getElementById('card-' + topicIndex).classList.add('active');
+      if (!completed[topicIndex]) {
+        document.getElementById('badge-' + topicIndex).innerText = '學習中';
+      }
+
+      updateBoard();
+    }
+
+    // 上一個單詞
+    function prevWord() {
+      const total = topics[currentTopic].words.length;
+      currentWordIndex = (currentWordIndex - 1 + total) % total;
+      updateBoard();
+    }
+
+    // 下一個單詞
+    function nextWord() {
+      const total = topics[currentTopic].words.length;
+      currentWordIndex = (currentWordIndex + 1) % total;
+      updateBoard();
+    }
+
+    // 播放提示音與顯示拼讀引導
     function playPronunciation() {
-      // 使用瀏覽器內建音效產生清脆提示音
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5 音
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15); // A5 音
+      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
       gain.gain.setValueAtTime(0.2, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
       osc.connect(gain);
@@ -230,34 +390,36 @@
       osc.start();
       osc.stop(ctx.currentTime + 0.3);
 
-      const syllable = document.getElementById('syllable-hint').innerText;
-      document.getElementById('tip-message').innerText = '🗣️ 請跟著大聲念三遍：' + syllable.replace('音節拼讀：', '');
+      const word = topics[currentTopic].words[currentWordIndex];
+      document.getElementById('tip-message').innerText = '🗣️ 請跟著大聲念三遍：' + word.syllable;
     }
 
-    // 領取星星與更新集點進度
+    // 領取主題星星
     function earnStar() {
-      if (!completed[currentStage]) {
-        completed[currentStage] = true;
-        document.getElementById('card-' + currentStage).classList.add('completed');
-        document.getElementById('badge-' + currentStage).innerText = '⭐ 已完成';
-        document.getElementById('badge-' + currentStage).style.color = '#E65100';
-        document.getElementById('tip-message').innerText = '✨ Suyang bi！獲得一顆星星！';
+      if (!completed[currentTopic]) {
+        completed[currentTopic] = true;
+        document.getElementById('card-' + currentTopic).classList.add('completed');
+        document.getElementById('badge-' + currentTopic).innerText = '⭐ 已完成';
+        document.getElementById('badge-' + currentTopic).style.color = '#E65100';
+        document.getElementById('tip-message').innerText = '✨ Suyang bi！獲得一顆主題星星！';
       } else {
-        document.getElementById('tip-message').innerText = '這站已經拿過星星囉，試試看其他關卡吧！';
+        document.getElementById('tip-message').innerText = '這個主題已經拿過星星囉，點點看其他主題吧！';
       }
 
-      // 更新上方星星顯示
       let starCount = completed.filter(Boolean).length;
       let starText = '';
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < topics.length; i++) {
         starText += i < starCount ? '⭐ ' : '☆ ';
       }
       document.getElementById('star-display').innerText = starText.trim();
 
-      if (starCount === 4) {
-        document.getElementById('progress-text').innerText = '🎉 Suyang bi！恭喜你完成全島探險！';
+      if (starCount === topics.length) {
+        document.getElementById('progress-text').innerText = '🎉 Suyang bi！恭喜你完成三大主題探險！';
       }
     }
+
+    // 網頁載入時初始化第一站
+    updateBoard();
   </script>
 
 </body>
