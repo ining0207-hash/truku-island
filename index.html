@@ -1,346 +1,448 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>太魯閣族語學習島</title>
-<style>
-  body{font-family:"Microsoft JhengHei",sans-serif;background:#E8F5E9;text-align:center;padding:20px;margin:0}
-  .header-box{background:#fff;border:3px solid #B71C1C;border-radius:20px;padding:15px 20px;max-width:680px;margin:0 auto 20px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
-  h1{color:#B71C1C;margin:5px 0}
-  .star-bar{background:#FFF8E1;border:2px solid #FFB300;border-radius:12px;padding:10px;margin-top:12px;font-size:18px;font-weight:bold;color:#E65100}
-  .stars{font-size:28px;letter-spacing:8px;margin-top:4px}
-  .board{background:#FFFDE7;border:3px dashed #F9A825;border-radius:20px;padding:22px;max-width:680px;margin:0 auto 25px}
-  .word-counter{font-size:15px;font-weight:bold;color:#6D4C41;margin-bottom:10px}
-  .image-box{width:100%;max-width:360px;aspect-ratio:16/9;margin:0 auto 14px;background:#fff;border:3px solid #FFE082;border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.08)}
-  .image-box img{width:100%;height:100%;object-fit:contain;background:#fff}
-  .fallback-emoji{font-size:85px;line-height:1}
-  .truku-text{font-size:38px;font-weight:bold;color:#B71C1C;margin:6px 0}
-  .syllable-text{font-size:16px;color:#00695C;background:#E0F2F1;display:inline-block;padding:4px 14px;border-radius:20px;margin-bottom:10px}
-  .chinese-text{font-size:24px;font-weight:bold;color:#333;margin-bottom:18px}
-  .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px}
-  .action-btn{border:none;border-radius:12px;padding:10px 16px;font-size:16px;font-weight:bold;cursor:pointer;color:#fff;transition:transform .1s}
-  .action-btn:active{transform:scale(.96)}
-  .action-btn:focus-visible,.pill:focus-visible,.card:focus-visible{outline:3px solid #1565C0;outline-offset:2px}
-  .btn-nav{background:#FF8F00}.btn-nav:hover{background:#EF6C00}
-  .btn-sound{background:#0288D1}.btn-sound.has-audio{background:#00897B}
-  .btn-star{background:#2E7D32}.btn-star:hover{background:#1B5E20}
-  .btn-record{background:#D81B60}
-  .btn-record.recording{background:#B71C1C;animation:pulse 1s infinite}
-  .btn-image{background:#00838F}
-  .btn-export{background:#4A148C}
-  @keyframes pulse{50%{opacity:.6}}
-  @media (prefers-reduced-motion:reduce){.btn-record.recording{animation:none}}
-  #tip-message{margin-top:10px;color:#D84315;font-weight:bold;min-height:22px}
-  .teacher-studio{display:none;background:#FCE4EC;border:2px solid #C2185B;border-radius:15px;padding:15px;margin-top:15px}
-  .teacher-studio .title{font-weight:bold;color:#880E4F;margin-bottom:10px}
-  #record-status{font-size:13px;color:#4A148C;margin-top:8px}
-  .word-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed #D7CCC8}
-  .pill{background:#fff;border:1px solid #BCAAA4;border-radius:12px;padding:4px 10px;font-size:13px;cursor:pointer;color:#4E342E}
-  .pill:hover{background:#FFE082}
-  .pill.current{background:#B71C1C;color:#fff;border-color:#B71C1C;font-weight:bold}
-  .card-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;max-width:720px;margin:0 auto}
-  .card{background:#fff;border:3px solid #2E7D32;border-radius:16px;padding:20px 12px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,.1);transition:transform .2s,background-color .2s}
-  .card:hover{transform:translateY(-5px);background:#C8E6C9}
-  .card.active{border-color:#D84315;background:#FFF3E0}
-  .card.completed{border-color:#FFB300;background:#FFFDE7}
-  .icon{font-size:44px;margin-bottom:8px}
-  .card-title{font-size:20px;font-weight:bold;color:#1B5E20}
-  .card-truku{font-size:14px;color:#B71C1C;margin-top:3px}
-  .badge{font-size:13px;color:#757575;margin-top:8px;font-weight:bold}
-  .badge.done{color:#E65100}
-  .footer-tools{margin-top:30px;font-size:13px}
-  .toggle-teacher-btn{background:none;border:1px solid #9E9E9E;color:#616161;border-radius:20px;padding:6px 16px;cursor:pointer}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>太魯閣族語學習島</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      background-color: #E8F5E9;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .header-box {
+      background-color: #FFFFFF;
+      border: 3px solid #B71C1C;
+      border-radius: 20px;
+      padding: 15px 20px;
+      max-width: 680px;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    h1 {
+      color: #B71C1C;
+      margin: 5px 0;
+    }
+    .star-bar {
+      background-color: #FFF8E1;
+      border: 2px solid #FFB300;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #E65100;
+    }
+    .stars {
+      font-size: 28px;
+      letter-spacing: 8px;
+      margin-top: 4px;
+    }
+    .board {
+      background-color: #FFFDE7;
+      border: 3px dashed #F9A825;
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 680px;
+      margin: 0 auto 25px auto;
+    }
+    .word-counter {
+      font-size: 15px;
+      font-weight: bold;
+      color: #6D4C41;
+      margin-bottom: 10px;
+    }
+    .image-box {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 14px auto;
+      background-color: #FFFFFF;
+      border: 3px solid #FFE082;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #FFFFFF;
+    }
+    .fallback-emoji {
+      font-size: 85px;
+      line-height: 1;
+    }
+    .truku-text {
+      font-size: 38px;
+      font-weight: bold;
+      color: #B71C1C;
+      margin: 6px 0;
+    }
+    .syllable-text {
+      font-size: 16px;
+      color: #00695C;
+      background-color: #E0F2F1;
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .chinese-text {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333333;
+      margin-bottom: 18px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-nav { background-color: #FF8F00; color: white; }
+    .btn-sound { background-color: #0288D1; color: white; }
+    .btn-star { background-color: #2E7D32; color: white; }
+    .teacher-studio {
+      display: none;
+      background-color: #FCE4EC;
+      border: 2px solid #C2185B;
+      border-radius: 15px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    .btn-record { background-color: #D81B60; color: white; }
+    .btn-record.recording { background-color: #B71C1C; }
+    .btn-export { background-color: #4A148C; color: white; }
+    .word-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #D7CCC8;
+    }
+    .pill {
+      background-color: #FFFFFF;
+      border: 1px solid #BCAAA4;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #4E342E;
+    }
+    .pill.current {
+      background-color: #B71C1C;
+      color: #FFFFFF;
+      border-color: #B71C1C;
+      font-weight: bold;
+    }
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 15px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background-color: #FFFFFF;
+      border: 3px solid #2E7D32;
+      border-radius: 16px;
+      padding: 20px 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .card.active { border-color: #D84315; background-color: #FFF3E0; }
+    .card.completed { border-color: #FFB300; background-color: #FFFDE7; }
+    .icon { font-size: 44px; margin-bottom: 8px; }
+    .card-title { font-size: 20px; font-weight: bold; color: #1B5E20; }
+    .card-truku { font-size: 14px; color: #B71C1C; margin-top: 3px; }
+    .badge { font-size: 13px; color: #757575; margin-top: 8px; font-weight: bold; }
+    .footer-tools { margin-top: 30px; font-size: 13px; }
+    .toggle-teacher-btn {
+      background: none;
+      border: 1px solid #9E9E9E;
+      color: #616161;
+      border-radius: 20px;
+      padding: 6px 16px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<div class="header-box">
-  <div style="color:#B71C1C">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
-  <h1>太魯閣族語學習島</h1>
-  <div class="star-bar">
-    <div id="progress-text">探險集點卡（集滿 3 顆主題星星過關！）</div>
-    <div class="stars" id="star-display">☆ ☆ ☆</div>
-  </div>
-</div>
-
-<div class="board">
-  <div id="lesson-title" style="color:#E65100;font-weight:bold;font-size:18px"></div>
-  <div id="word-progress" class="word-counter"></div>
-  <div class="image-box" id="image-box"></div>
-  <div id="truku-word" class="truku-text"></div>
-  <div id="syllable-hint" class="syllable-text"></div>
-  <div id="chinese-word" class="chinese-text"></div>
-
-  <div class="btn-row">
-    <button class="action-btn btn-nav" onclick="prevWord()">⬅️ 上一個</button>
-    <button class="action-btn btn-sound" id="play-btn" onclick="playPronunciation()">🔔 聽發音</button>
-    <button class="action-btn btn-nav" onclick="nextWord()">下一個 ➡️</button>
-  </div>
-  <div><button class="action-btn btn-star" onclick="earnStar()">⭐ 這個主題的單詞我都學會了！</button></div>
-  <div id="tip-message" aria-live="polite"></div>
-
-  <div class="teacher-studio" id="teacher-studio">
-    <div class="title">🎙️🖼️ 老師線上編輯室</div>
-    <div class="btn-row">
-      <button class="action-btn btn-record" id="record-btn" onclick="toggleRecording()">🔴 錄製此單詞發音</button>
-      <button class="action-btn btn-image" onclick="document.getElementById('image-input').click()">🖼️ 上傳 16:9 圖卡</button>
-      <input type="file" id="image-input" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+  <div class="header-box">
+    <div style="color:#B71C1C;">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
+    <h1>太魯閣族語學習島</h1>
+    <div class="star-bar">
+      <div id="progress-text">探險集點卡（集滿 3 顆主題星星過關！）</div>
+      <div class="stars" id="star-display">☆ ☆ ☆</div>
     </div>
-    <div><button class="action-btn btn-export" onclick="exportHtml()">📋 複製含錄音與圖片的完整程式碼</button></div>
-    <div id="record-status">選擇單詞後，可錄音或上傳圖卡。完成後按紫色按鈕複製程式碼。</div>
   </div>
 
-  <div class="word-pills" id="word-pills"></div>
-</div>
+  <div class="board">
+    <div id="lesson-title" style="color:#E65100; font-weight:bold; font-size:18px;">第一站：動物（Samat）</div>
+    <div id="word-progress" class="word-counter">單詞 1 / 10</div>
 
-<div class="card-container" id="card-container"></div>
+    <div class="image-box" id="image-box">
+      <span class="fallback-emoji">🐕</span>
+    </div>
 
-<div class="footer-tools">
-  <button class="toggle-teacher-btn" onclick="toggleTeacherMode()">👩‍🏫 開啟 / 關閉老師錄音與圖片模式</button>
-</div>
+    <div id="truku-word" class="truku-text">huling</div>
+    <div id="syllable-hint" class="syllable-text">音節拼讀：hu-ling</div>
+    <div id="chinese-word" class="chinese-text">狗</div>
 
-<script id="main-script">
-// 題庫：image 可填 data:URL，或留空（會自動嘗試讀取 images/單詞.jpg，找不到就顯示 Emoji）
-const topics = /*TOPICS_DATA_START*/[
-  {"title":"第一站：動物（Samat）","icon":"🐕","name":"動物","truku":"Samat","words":[
-    {"truku":"huling","syllable":"hu-ling","chinese":"狗","emoji":"🐕","audio":"","image":""},
-    {"truku":"ngiyaw","syllable":"ngi-yaw","chinese":"貓","emoji":"🐈","audio":"","image":""},
-    {"truku":"babuy","syllable":"ba-buy","chinese":"豬","emoji":"🐖","audio":"","image":""},
-    {"truku":"kacing","syllable":"ka-cing","chinese":"牛","emoji":"🐄","audio":"","image":""},
-    {"truku":"mirit","syllable":"mi-rit","chinese":"羊","emoji":"🐐","audio":"","image":""},
-    {"truku":"rungay","syllable":"ru-ngay","chinese":"猴","emoji":"🐒","audio":"","image":""},
-    {"truku":"qowlit","syllable":"qow-lit","chinese":"鼠","emoji":"🐁","audio":"","image":""},
-    {"truku":"rudux","syllable":"ru-dux","chinese":"雞","emoji":"🐓","audio":"","image":""},
-    {"truku":"qbhni","syllable":"qbh-ni","chinese":"鳥","emoji":"🐦","audio":"","image":""},
-    {"truku":"qsurux","syllable":"qsu-rux","chinese":"魚","emoji":"🐟","audio":"","image":""}]},
-  {"title":"第二站：物品（Qaya）","icon":"📚","name":"物品","truku":"Qaya","words":[
-    {"truku":"patas","syllable":"pa-tas","chinese":"書","emoji":"📖","audio":"","image":""},
-    {"truku":"ppatas","syllable":"ppa-tas","chinese":"筆","emoji":"✏️","audio":"","image":""},
-    {"truku":"ssrus","syllable":"ss-rus","chinese":"橡皮擦","emoji":"🧽","audio":"","image":""},
-    {"truku":"tluan","syllable":"tlu-an","chinese":"桌子","emoji":"🪑","audio":"","image":""},
-    {"truku":"tleengan","syllable":"tle-e-ngan","chinese":"椅子","emoji":"💺","audio":"","image":""},
-    {"truku":"pila","syllable":"pi-la","chinese":"錢","emoji":"🪙","audio":"","image":""},
-    {"truku":"lukus","syllable":"lu-kus","chinese":"衣服","emoji":"👕","audio":"","image":""},
-    {"truku":"bubung","syllable":"bu-bung","chinese":"雨傘","emoji":"☂️","audio":"","image":""},
-    {"truku":"qnawal rngagan","syllable":"qna-wal rnga-gan","chinese":"電話","emoji":"📞","audio":"","image":""},
-    {"truku":"qurug","syllable":"qu-rug","chinese":"球","emoji":"⚽","audio":"","image":""}]},
-  {"title":"第三站：植物和水果（Qhuni ni hiyi qhuni）","icon":"🍌","name":"植物和水果","truku":"Qhuni ni hiyi qhuni","words":[
-    {"truku":"phpah","syllable":"ph-pah","chinese":"花","emoji":"🌺","audio":"","image":""},
-    {"truku":"spriq","syllable":"sp-riq","chinese":"草","emoji":"🌿","audio":"","image":""},
-    {"truku":"qhuni","syllable":"qhu-ni","chinese":"樹","emoji":"🌳","audio":"","image":""},
-    {"truku":"rnabaw","syllable":"rna-baw","chinese":"葉子","emoji":"🍃","audio":"","image":""},
-    {"truku":"bunga","syllable":"bu-nga","chinese":"地瓜","emoji":"🍠","audio":"","image":""},
-    {"truku":"sqmu","syllable":"sq-mu","chinese":"玉米","emoji":"🌽","audio":"","image":""},
-    {"truku":"payay","syllable":"pa-yay","chinese":"稻子","emoji":"🌾","audio":"","image":""},
-    {"truku":"blbul","syllable":"bl-bul","chinese":"香蕉","emoji":"🍌","audio":"","image":""},
-    {"truku":"mami","syllable":"ma-mi","chinese":"橘子","emoji":"🍊","audio":"","image":""},
-    {"truku":"sibus","syllable":"si-bus","chinese":"甘蔗","emoji":"🎋","audio":"","image":""}]}
-]/*TOPICS_DATA_END*/;
+    <div class="btn-row">
+      <button class="action-btn btn-nav" onclick="prevWord()">⬅️ 上一個</button>
+      <button class="action-btn btn-sound" id="play-btn" onclick="playPronunciation()">🔔 聽音節提示</button>
+      <button class="action-btn btn-nav" onclick="nextWord()">下一個 ➡️</button>
+    </div>
+    <div>
+      <button class="action-btn btn-star" onclick="earnStar()">⭐ 這個主題的單詞我都學會了！</button>
+    </div>
+    <div id="tip-message" style="margin-top:10px; color:#D84315; font-weight:bold; min-height:22px;"></div>
 
-let currentTopic = 0, currentWordIndex = 0;
-const completed = topics.map(() => false);
-let mediaRecorder = null, audioChunks = [], isRecording = false;
-const $ = id => document.getElementById(id);
-const curWord = () => topics[currentTopic].words[currentWordIndex];
+    <div class="teacher-studio" id="teacher-studio">
+      <div style="font-weight:bold; color:#880E4F; margin-bottom:10px;">🎙️ 老師線上錄音室（真人發音自動嵌入網頁）</div>
+      <div class="btn-row">
+        <button class="action-btn btn-record" id="record-btn" onclick="toggleRecording()">🔴 錄製此單詞發音</button>
+      </div>
+      <div style="margin-top:8px;">
+        <button class="action-btn btn-export" onclick="downloadHtmlWithMedia()">⬇️ 下載含錄音的 index.html 檔案</button>
+      </div>
+      <div id="record-status" style="font-size:13px; color:#4A148C; margin-top:8px;">
+        操作提示：選好單詞後點擊紅色按鈕錄製發音。全部完成後按紫色按鈕「直接下載 index.html 檔案」，再拖曳上傳到 GitHub 覆蓋即可！
+      </div>
+    </div>
 
-function buildCards() {
-  $('card-container').innerHTML = topics.map((t, i) => `
-    <div class="card" id="card-${i}" tabindex="0" role="button" onclick="selectTopic(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTopic(${i})}">
-      <div class="icon">${t.icon}</div>
-      <div class="card-title">第${['一','二','三'][i]}站：${t.name}</div>
-      <div class="card-truku">${t.truku}（${t.words.length} 個單詞）</div>
-      <div class="badge" id="badge-${i}">尚未挑戰</div>
-    </div>`).join('');
-}
+    <div class="word-pills" id="word-pills"></div>
+  </div>
 
-function setImage(box, word) {
-  box.innerHTML = '';
-  const showEmoji = () => { box.innerHTML = `<span class="fallback-emoji">${word.emoji || '🖼️'}</span>`; };
-  const img = new Image();
-  img.alt = word.truku;
-  img.onerror = showEmoji;
-  img.src = word.image || `images/${encodeURIComponent(word.truku)}.jpg`;
-  box.appendChild(img);
-}
+  <div class="card-container">
+    <div class="card active" id="card-0" onclick="selectTopic(0)">
+      <div class="icon">🐕</div>
+      <div class="card-title">第一站：動物</div>
+      <div class="card-truku">Samat（10 個單詞）</div>
+      <div class="badge" id="badge-0">學習中</div>
+    </div>
 
-function updateBoard() {
-  const topic = topics[currentTopic], word = curWord();
-  $('lesson-title').textContent = topic.title;
-  $('word-progress').textContent = `單詞 ${currentWordIndex + 1} / ${topic.words.length}`;
-  $('truku-word').textContent = word.truku;
-  $('syllable-hint').textContent = '音節拼讀：' + word.syllable;
-  $('chinese-word').textContent = word.chinese;
-  $('tip-message').textContent = '';
-  setImage($('image-box'), word);
+    <div class="card" id="card-1" onclick="selectTopic(1)">
+      <div class="icon">📚</div>
+      <div class="card-title">第二站：物品</div>
+      <div class="card-truku">Qaya（10 個單詞）</div>
+      <div class="badge" id="badge-1">尚未挑戰</div>
+    </div>
 
-  const playBtn = $('play-btn');
-  playBtn.textContent = word.audio ? '🔊 聽老師真人發音' : '🔔 聽發音';
-  playBtn.classList.toggle('has-audio', !!word.audio);
+    <div class="card" id="card-2" onclick="selectTopic(2)">
+      <div class="icon">🍌</div>
+      <div class="card-title">第三站：植物和水果</div>
+      <div class="card-truku">Qhuni ni hiyi qhuni（10 個單詞）</div>
+      <div class="badge" id="badge-2">尚未挑戰</div>
+    </div>
+  </div>
 
-  const pills = $('word-pills');
-  pills.innerHTML = '';
-  topic.words.forEach((w, idx) => {
-    const pill = document.createElement('button');
-    pill.type = 'button';
-    pill.className = 'pill' + (idx === currentWordIndex ? ' current' : '');
-    pill.textContent = `${idx + 1}. ${w.truku}` + (w.image ? ' 🖼️' : '') + (w.audio ? ' 🔊' : '');
-    pill.onclick = () => { currentWordIndex = idx; updateBoard(); };
-    pills.appendChild(pill);
-  });
-}
+  <div class="footer-tools">
+    <button class="toggle-teacher-btn" onclick="toggleTeacherMode()">👩‍🏫 開啟 / 關閉老師錄音模式</button>
+  </div>
 
-function selectTopic(i) {
-  currentTopic = i;
-  currentWordIndex = 0;
-  topics.forEach((_, k) => {
-    $('card-' + k).classList.toggle('active', k === i);
-    const b = $('badge-' + k);
-    if (!completed[k]) b.textContent = k === i ? '學習中' : '尚未挑戰';
-  });
-  updateBoard();
-}
+  <script>
+    const topics = /*TOPICS_DATA_START*/[
+      {
+        title: "第一站：動物（Samat）",
+        words: [
+          { truku: "huling", syllable: "hu-ling", chinese: "狗", emoji: "🐕", audio: "", image: "" },
+          { truku: "ngiyaw", syllable: "ngi-yaw", chinese: "貓", emoji: "🐈", audio: "", image: "" },
+          { truku: "babuy", syllable: "ba-buy", chinese: "豬", emoji: "🐖", audio: "", image: "" },
+          { truku: "kacing", syllable: "ka-cing", chinese: "牛", emoji: "🐄", audio: "", image: "" },
+          { truku: "mirit", syllable: "mi-rit", chinese: "羊", emoji: "🐐", audio: "", image: "" },
+          { truku: "rungay", syllable: "ru-ngay", chinese: "猴", emoji: "🐒", audio: "", image: "" },
+          { truku: "qowlit", syllable: "qow-lit", chinese: "鼠", emoji: "🐁", audio: "", image: "" },
+          { truku: "rudux", syllable: "ru-dux", chinese: "雞", emoji: "🐓", audio: "", image: "" },
+          { truku: "qbhni", syllable: "qbh-ni", chinese: "鳥", emoji: "🐦", audio: "", image: "" },
+          { truku: "qsurux", syllable: "qsu-rux", chinese: "魚", emoji: "🐟", audio: "", image: "" }
+        ]
+      },
+      {
+        title: "第二站：物品（Qaya）",
+        words: [
+          { truku: "patas", syllable: "pa-tas", chinese: "書", emoji: "📖", audio: "", image: "" },
+          { truku: "ppatas", syllable: "ppa-tas", chinese: "筆", emoji: "✏️", audio: "", image: "" },
+          { truku: "ssrus", syllable: "ss-rus", chinese: "橡皮擦", emoji: "🧽", audio: "", image: "" },
+          { truku: "tluan", syllable: "tlu-an", chinese: "桌子", emoji: "🪑", audio: "", image: "" },
+          { truku: "tleengan", syllable: "tle-e-ngan", chinese: "椅子", emoji: "💺", audio: "", image: "" },
+          { truku: "pila", syllable: "pi-la", chinese: "錢", emoji: "🪙", audio: "", image: "" },
+          { truku: "lukus", syllable: "lu-kus", chinese: "衣服", emoji: "👕", audio: "", image: "" },
+          { truku: "bubung", syllable: "bu-bung", chinese: "雨傘", emoji: "☂️", audio: "", image: "" },
+          { truku: "qnawal rngagan", syllable: "qna-wal rnga-gan", chinese: "電話", emoji: "📞", audio: "", image: "" },
+          { truku: "qurug", syllable: "qu-rug", chinese: "球", emoji: "⚽", audio: "", image: "" }
+        ]
+      },
+      {
+        title: "第三站：植物和水果（Qhuni ni hiyi qhuni）",
+        words: [
+          { truku: "phpah", syllable: "ph-pah", chinese: "花", emoji: "🌺", audio: "", image: "" },
+          { truku: "spriq", syllable: "sp-riq", chinese: "草", emoji: "🌿", audio: "", image: "" },
+          { truku: "qhuni", syllable: "qhu-ni", chinese: "樹", emoji: "🌳", audio: "", image: "" },
+          { truku: "rnabaw", syllable: "rna-baw", chinese: "葉子", emoji: "🍃", audio: "", image: "" },
+          { truku: "bunga", syllable: "bu-nga", chinese: "地瓜", emoji: "🍠", audio: "", image: "" },
+          { truku: "sqmu", syllable: "sq-mu", chinese: "玉米", emoji: "🌽", audio: "", image: "" },
+          { truku: "payay", syllable: "pa-yay", chinese: "稻子", emoji: "🌾", audio: "", image: "" },
+          { truku: "blbul", syllable: "bl-bul", chinese: "香蕉", emoji: "🍌", audio: "", image: "" },
+          { truku: "mami", syllable: "ma-mi", chinese: "橘子", emoji: "🍊", audio: "", image: "" },
+          { truku: "sibus", syllable: "si-bus", chinese: "甘蔗", emoji: "🎋", audio: "", image: "" }
+        ]
+      }
+    ]/*TOPICS_DATA_END*/;
 
-function prevWord() { const n = topics[currentTopic].words.length; currentWordIndex = (currentWordIndex - 1 + n) % n; updateBoard(); }
-function nextWord() { const n = topics[currentTopic].words.length; currentWordIndex = (currentWordIndex + 1) % n; updateBoard(); }
+    let currentTopic = 0;
+    let currentWordIndex = 0;
+    let completed = [false, false, false];
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
 
-function beep() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + .15);
-    gain.gain.setValueAtTime(.2, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.01, ctx.currentTime + .3);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime + .3);
-  } catch (e) {}
-}
+    function updateBoard() {
+      const topic = topics[currentTopic];
+      const word = topic.words[currentWordIndex];
+      document.getElementById('lesson-title').innerText = topic.title;
+      document.getElementById('word-progress').innerText = `單詞 ${currentWordIndex + 1} / ${topic.words.length}`;
+      document.getElementById('truku-word').innerText = word.truku;
+      document.getElementById('syllable-hint').innerText = '音節拼讀：' + word.syllable;
+      document.getElementById('chinese-word').innerText = word.chinese;
+      document.getElementById('tip-message').innerText = '';
 
-function playPronunciation() {
-  const word = curWord();
-  if (word.audio) {
-    new Audio(word.audio).play();
-    $('tip-message').textContent = '🗣️ 請跟著老師的發音大聲念三遍：' + word.syllable;
-    return;
-  }
-  // 沒有真人錄音時，用瀏覽器語音依音節唸讀（印尼語發音較接近族語拼音，僅供參考）
-  if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(word.syllable.replace(/-/g, ' '));
-    u.lang = 'id-ID';
-    u.rate = .7;
-    speechSynthesis.speak(u);
-  } else {
-    beep();
-  }
-  $('tip-message').textContent = '🗣️ 請跟著拼讀提示大聲念三遍：' + word.syllable;
-}
+      const imageBox = document.getElementById('image-box');
+      if (word.image && word.image.length > 0) {
+        imageBox.innerHTML = `<img src="${word.image}" alt="${word.truku}">`;
+      } else {
+        imageBox.innerHTML = `<span class="fallback-emoji">${word.emoji || '🖼️'}</span>`;
+      }
 
-function earnStar() {
-  if (!completed[currentTopic]) {
-    completed[currentTopic] = true;
-    $('card-' + currentTopic).classList.add('completed');
-    const b = $('badge-' + currentTopic);
-    b.textContent = '⭐ 已完成';
-    b.classList.add('done');
-    $('tip-message').textContent = '✨ Suyang bi！獲得一顆主題星星！';
-  } else {
-    $('tip-message').textContent = '這個主題已經拿過星星囉，點點看其他主題吧！';
-  }
-  const count = completed.filter(Boolean).length;
-  $('star-display').textContent = topics.map((_, i) => i < count ? '⭐' : '☆').join(' ');
-  if (count === topics.length) $('progress-text').textContent = '🎉 Suyang bi！恭喜你完成三大主題探險！';
-}
+      const playBtn = document.getElementById('play-btn');
+      if (word.audio && word.audio.length > 0) {
+        playBtn.innerText = '🔊 聽老師真人發音';
+        playBtn.style.backgroundColor = '#00897B';
+      } else {
+        playBtn.innerText = '🔔 聽音節提示';
+        playBtn.style.backgroundColor = '#0288D1';
+      }
 
-function toggleTeacherMode() {
-  const s = $('teacher-studio');
-  s.style.display = s.style.display === 'block' ? 'none' : 'block';
-}
-
-function handleImageUpload(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const maxW = 480;
-      const w = Math.min(img.width, maxW), h = Math.round(img.height * (w / img.width));
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      curWord().image = canvas.toDataURL('image/jpeg', .82);
-      updateBoard();
-      $('record-status').textContent = `✅ 「${curWord().truku}」的圖卡已上傳。全部完成後請按紫色按鈕複製程式碼。`;
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-  event.target.value = '';
-}
-
-async function toggleRecording() {
-  const btn = $('record-btn'), status = $('record-status');
-  if (!isRecording) {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const opts = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 } : {};
-      mediaRecorder = new MediaRecorder(stream, opts);
-      audioChunks = [];
-      const target = curWord();
-      mediaRecorder.ondataavailable = e => { if (e.data.size) audioChunks.push(e.data); };
-      mediaRecorder.onstop = () => {
-        const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-        const r = new FileReader();
-        r.onloadend = () => {
-          target.audio = r.result;
+      const pillsContainer = document.getElementById('word-pills');
+      pillsContainer.innerHTML = '';
+      topic.words.forEach((w, idx) => {
+        const pill = document.createElement('span');
+        pill.className = 'pill' + (idx === currentWordIndex ? ' current' : '');
+        const icons = (w.image ? ' 🖼️' : '') + (w.audio ? ' 🔊' : '');
+        pill.innerText = `${idx + 1}. ${w.truku}${icons}`;
+        pill.onclick = () => {
+          currentWordIndex = idx;
           updateBoard();
-          status.textContent = `✅ 「${target.truku}」錄音已暫存。全部完成後請按紫色按鈕複製程式碼。`;
         };
-        r.readAsDataURL(blob);
-        stream.getTracks().forEach(t => t.stop());
-      };
-      mediaRecorder.start();
-      isRecording = true;
-      btn.textContent = '⏹️ 停止並儲存錄音';
-      btn.classList.add('recording');
-      status.textContent = '🔴 正在錄音中⋯ 請對著麥克風念出單詞！';
-    } catch (err) {
-      alert('無法開啟麥克風，請確認瀏覽器已允許麥克風權限！');
+        pillsContainer.appendChild(pill);
+      });
     }
-  } else {
-    mediaRecorder.stop();
-    isRecording = false;
-    btn.textContent = '🔴 重新錄製發音';
-    btn.classList.remove('recording');
-  }
-}
 
-// 匯出：移除瀏覽器擴充功能（如 Monica）注入的內容，並重設畫面狀態
-function exportHtml() {
-  const clone = document.documentElement.cloneNode(true);
-  clone.querySelectorAll('[id^="monica"], [class*="monica"]').forEach(el => el.remove());
-  clone.querySelectorAll('*').forEach(el => {
-    [...el.attributes].forEach(a => { if (a.name.startsWith('monica')) el.removeAttribute(a.name); });
-  });
-  clone.querySelector('#teacher-studio').style.display = 'none';
-  ['image-box', 'word-pills', 'card-container'].forEach(id => { clone.querySelector('#' + id).innerHTML = ''; });
-  clone.querySelector('#tip-message').textContent = '';
+    function selectTopic(topicIndex) {
+      currentTopic = topicIndex;
+      currentWordIndex = 0;
+      for (let i = 0; i < topics.length; i++) {
+        document.getElementById('card-' + i).classList.remove('active');
+        if (!completed[i] && document.getElementById('badge-' + i).innerText === '學習中') {
+          document.getElementById('badge-' + i).innerText = '尚未挑戰';
+        }
+      }
+      document.getElementById('card-' + topicIndex).classList.add('active');
+      if (!completed[topicIndex]) {
+        document.getElementById('badge-' + topicIndex).innerText = '學習中';
+      }
+      updateBoard();
+    }
 
-  const topicsJson = JSON.stringify(topics, null, 1);
-  const html = ('<!DOCTYPE html>\n' + clone.outerHTML).replace(
-    /\/\*TOPICS_DATA_START\*\/[\s\S]*?\/\*TOPICS_DATA_END\*\//,
-    () => `/*TOPICS_DATA_START*/${topicsJson}/*TOPICS_DATA_END*/`
-  );
-  navigator.clipboard.writeText(html).then(
-    () => alert('🎉 已複製完整 index.html！\n請回到 GitHub 的 index.html 編輯器，按 Ctrl+A 全選貼上，再按 Commit changes 儲存。'),
-    () => alert('複製失敗，請確認網頁是在 HTTPS 安全連線下開啟。')
-  );
-}
+    function prevWord() {
+      const total = topics[currentTopic].words.length;
+      currentWordIndex = (currentWordIndex - 1 + total) % total;
+      updateBoard();
+    }
 
-buildCards();
-selectTopic(0);
-</script>
-</body>
-</html>
+    function nextWord() {
+      const total = topics[currentTopic].words.length;
+      currentWordIndex = (currentWordIndex + 1) % total;
+      updateBoard();
+    }
+
+    function playPronunciation() {
+      const word = topics[currentTopic].words[currentWordIndex];
+      if (word.audio && word.audio.length > 0) {
+        const audio = new Audio(word.audio);
+        audio.play();
+        document.getElementById('tip-message').innerText = '🗣️ 請跟著老師的發音大聲念三遍：' + word.syllable;
+      } else {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+        document.getElementById('tip-message').innerText = '🗣️ 請跟著拼讀提示大聲念三遍：' + word.syllable;
+      }
+    }
+
+    function earnStar() {
+      if (!completed[currentTopic]) {
+        completed[currentTopic] = true;
+        document.getElementById('card-' + currentTopic).classList.add('completed');
+        document.getElementById('badge-' + currentTopic).innerText = '⭐ 已完成';
+        document.getElementById('badge-' + currentTopic).style.color = '#E65100';
+        document.getElementById('tip-message').innerText = '✨ Suyang bi！獲得一顆主題星星！';
+      } else {
+        document.getElementById('tip-message').innerText = '這個主題已經拿過星星囉，點點看其他主題吧！';
+      }
+
+      let starCount = completed.filter(Boolean).length;
+      let starText = '';
+      for (let i = 0; i < topics.length; i++) {
+        starText += i < starCount ? '⭐ ' : '☆ ';
+      }
+      document.getElementById('star-display').innerText = starText.trim();
+
+      if (starCount === topics.length) {
+        document.getElementById('progress-text').innerText = '🎉 Suyang bi！恭喜你完成三大主題探險！';
+      }
+    }
+
+    function toggleTeacherMode() {
+      const studio = document.getElementById('teacher-studio');
+      studio.style.display = (studio.style.display === 'block') ? 'none' : 'block';
+    }
+
+    async function toggleRecording() {
+      const recordBtn = document.getElementById('record-btn');
+      const statusText = document.getElementById('record-status');
+
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true
