@@ -154,4 +154,116 @@
       background-color: #1B5E20;
     }
 
-    /* 老師專屬線上錄
+    /* 老師專屬線上錄音與圖片面板（預設隱藏） */
+    .teacher-studio {
+      display: none;
+      background-color: #FCE4EC;
+      border: 2px solid #C2185B;
+      border-radius: 15px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    .btn-record {
+      background-color: #D81B60;
+      color: white;
+    }
+    .btn-record.recording {
+      background-color: #B71C1C;
+      animation: pulse 1s infinite;
+    }
+    .btn-image {
+      background-color: #00838F;
+      color: white;
+    }
+    .btn-export {
+      background-color: #4A148C;
+      color: white;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* 快速單詞選單小圓點 */
+    .word-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #D7CCC8;
+    }
+    .pill {
+      background-color: #FFFFFF;
+      border: 1px solid #BCAAA4;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #4E342E;
+    }
+    .pill:hover {
+      background-color: #FFE082;
+    }
+    .pill.current {
+      background-color: #B71C1C;
+      color: #FFFFFF;
+      border-color: #B71C1C;
+      font-weight: bold;
+    }
+
+    /* 三大主題關卡卡片排列區 */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 15px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background-color: #FFFFFF;
+      border: 3px solid #2E7D32;
+      border-radius: 16px;
+      padding: 20px 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      background-color: #C8E6C9;
+    }
+    .card.active {
+      border-color: #D84315;
+      background-color: #FFF3E0;
+    }
+    .card.completed {
+      border-color: #FFB300;
+      background-color: #FFFDE7;
+    }
+    .icon {
+      font-size: 44px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1B5E20;
+    }
+    .card-truku {
+      font-size: 14px;
+      color: #B71C1C;
+      margin-top: 3px;
+    }
+    .badge {
+      font-size: 13px;
+      color: #757575;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+
+    /* 底部老師模式切換開關 */
+    .footer-tools {
+      margin-top
