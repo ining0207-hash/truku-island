@@ -124,7 +124,34 @@
       background-color: #1B5E20;
     }
 
-    /* 快速單詞選單小圓點（方便直接跳到第幾個單詞） */
+    /* 老師專屬線上錄音面板（預設隱藏） */
+    .teacher-studio {
+      display: none;
+      background-color: #FCE4EC;
+      border: 2px solid #C2185B;
+      border-radius: 15px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    .btn-record {
+      background-color: #D81B60;
+      color: white;
+    }
+    .btn-record.recording {
+      background-color: #B71C1C;
+      animation: pulse 1s infinite;
+    }
+    .btn-export {
+      background-color: #4A148C;
+      color: white;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* 快速單詞選單小圓點 */
     .word-pills {
       display: flex;
       flex-wrap: wrap;
@@ -151,6 +178,9 @@
       color: #FFFFFF;
       border-color: #B71C1C;
       font-weight: bold;
+    }
+    .pill.has-audio::after {
+      content: " 🔊";
     }
 
     /* 三大主題關卡卡片排列區 */
@@ -202,6 +232,20 @@
       margin-top: 8px;
       font-weight: bold;
     }
+
+    /* 底部老師模式切換開關 */
+    .footer-tools {
+      margin-top: 30px;
+      font-size: 13px;
+    }
+    .toggle-teacher-btn {
+      background: none;
+      border: 1px solid #9E9E9E;
+      color: #616161;
+      border-radius: 20px;
+      padding: 5px 14px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -226,13 +270,25 @@
 
     <div class="btn-row">
       <button class="action-btn btn-nav" onclick="prevWord()">⬅️ 上一個</button>
-      <button class="action-btn btn-sound" onclick="playPronunciation()">🔊 聽拼讀</button>
+      <button class="action-btn btn-sound" id="play-btn" onclick="playPronunciation()">🔊 聽發音與拼讀</button>
       <button class="action-btn btn-nav" onclick="nextWord()">下一個 ➡️</button>
     </div>
     <div>
       <button class="action-btn btn-star" onclick="earnStar()">⭐ 這個主題的單詞我都學會了！</button>
     </div>
     <div id="tip-message" style="margin-top:10px; color:#D84315; font-weight:bold; min-height:22px;"></div>
+
+    <!-- 老師專屬線上錄音面板 -->
+    <div class="teacher-studio" id="teacher-studio">
+      <div style="font-weight:bold; color:#880E4F; margin-bottom:8px;">🎙️ 老師線上錄音室（錄完自動嵌入網頁）</div>
+      <div class="btn-row">
+        <button class="action-btn btn-record" id="record-btn" onclick="toggleRecording()">🔴 開始錄製此單詞</button>
+        <button class="action-btn btn-export" onclick="exportHtmlWithAudio()">📋 複製含錄音的完整程式碼</button>
+      </div>
+      <div id="record-status" style="font-size:13px; color:#4A148C; margin-top:5px;">
+        提示：點擊「開始錄製」念出單詞（約1~2秒），再點一次「停止並儲存」。全錄完後按紫色按鈕複製程式碼貼回 GitHub 即可！
+      </div>
+    </div>
 
     <!-- 快速跳選單詞列 -->
     <div class="word-pills" id="word-pills"></div>
@@ -262,59 +318,67 @@
     </div>
   </div>
 
-  <script>
-    // 完整 30 個單詞題庫（來自你的三份單詞表）
-    const topics = [
+  <!-- 底部隱藏開關 -->
+  <div class="footer-tools">
+    <button class="toggle-teacher-btn" onclick="toggleTeacherMode()">👩‍🏫 開啟 / 關閉老師錄音模式</button>
+  </div>
+
+  <script id="main-script">
+    // 題庫資料區（audio 欄位會自動儲存老師錄製的 Base64 聲音編碼）
+    const topics = /*TOPICS_DATA_START*/[
       {
         title: "第一站：動物（Samat）",
         words: [
-          { truku: "huling", syllable: "hu-ling", chinese: "狗" },
-          { truku: "ngiyaw", syllable: "ngi-yaw", chinese: "貓" },
-          { truku: "babuy", syllable: "ba-buy", chinese: "豬" },
-          { truku: "kacing", syllable: "ka-cing", chinese: "牛" },
-          { truku: "mirit", syllable: "mi-rit", chinese: "羊" },
-          { truku: "rungay", syllable: "ru-ngay", chinese: "猴" },
-          { truku: "qowlit", syllable: "qow-lit", chinese: "鼠" },
-          { truku: "rudux", syllable: "ru-dux", chinese: "雞" },
-          { truku: "qbhni", syllable: "qbh-ni", chinese: "鳥" },
-          { truku: "qsurux", syllable: "qsu-rux", chinese: "魚" }
+          { truku: "huling", syllable: "hu-ling", chinese: "狗", audio: "" },
+          { truku: "ngiyaw", syllable: "ngi-yaw", chinese: "貓", audio: "" },
+          { truku: "babuy", syllable: "ba-buy", chinese: "豬", audio: "" },
+          { truku: "kacing", syllable: "ka-cing", chinese: "牛", audio: "" },
+          { truku: "mirit", syllable: "mi-rit", chinese: "羊", audio: "" },
+          { truku: "rungay", syllable: "ru-ngay", chinese: "猴", audio: "" },
+          { truku: "qowlit", syllable: "qow-lit", chinese: "鼠", audio: "" },
+          { truku: "rudux", syllable: "ru-dux", chinese: "雞", audio: "" },
+          { truku: "qbhni", syllable: "qbh-ni", chinese: "鳥", audio: "" },
+          { truku: "qsurux", syllable: "qsu-rux", chinese: "魚", audio: "" }
         ]
       },
       {
         title: "第二站：物品（Qaya）",
         words: [
-          { truku: "patas", syllable: "pa-tas", chinese: "書" },
-          { truku: "ppatas", syllable: "ppa-tas", chinese: "筆" },
-          { truku: "ssrus", syllable: "ss-rus", chinese: "橡皮擦" },
-          { truku: "tluan", syllable: "tlu-an", chinese: "桌子" },
-          { truku: "tleengan", syllable: "tle-e-ngan", chinese: "椅子" },
-          { truku: "pila", syllable: "pi-la", chinese: "錢" },
-          { truku: "lukus", syllable: "lu-kus", chinese: "衣服" },
-          { truku: "bubung", syllable: "bu-bung", chinese: "雨傘" },
-          { truku: "qnawal rngagan", syllable: "qna-wal rnga-gan", chinese: "電話" },
-          { truku: "qurug", syllable: "qu-rug", chinese: "球" }
+          { truku: "patas", syllable: "pa-tas", chinese: "書", audio: "" },
+          { truku: "ppatas", syllable: "ppa-tas", chinese: "筆", audio: "" },
+          { truku: "ssrus", syllable: "ss-rus", chinese: "橡皮擦", audio: "" },
+          { truku: "tluan", syllable: "tlu-an", chinese: "桌子", audio: "" },
+          { truku: "tleengan", syllable: "tle-e-ngan", chinese: "椅子", audio: "" },
+          { truku: "pila", syllable: "pi-la", chinese: "錢", audio: "" },
+          { truku: "lukus", syllable: "lu-kus", chinese: "衣服", audio: "" },
+          { truku: "bubung", syllable: "bu-bung", chinese: "雨傘", audio: "" },
+          { truku: "qnawal rngagan", syllable: "qna-wal rnga-gan", chinese: "電話", audio: "" },
+          { truku: "qurug", syllable: "qu-rug", chinese: "球", audio: "" }
         ]
       },
       {
         title: "第三站：植物和水果（Qhuni ni hiyi qhuni）",
         words: [
-          { truku: "phpah", syllable: "ph-pah", chinese: "花" },
-          { truku: "spriq", syllable: "sp-riq", chinese: "草" },
-          { truku: "qhuni", syllable: "qhu-ni", chinese: "樹" },
-          { truku: "rnabaw", syllable: "rna-baw", chinese: "葉子" },
-          { truku: "bunga", syllable: "bu-nga", chinese: "地瓜" },
-          { truku: "sqmu", syllable: "sq-mu", chinese: "玉米" },
-          { truku: "payay", syllable: "pa-yay", chinese: "稻子" },
-          { truku: "blbul", syllable: "bl-bul", chinese: "香蕉" },
-          { truku: "mami", syllable: "ma-mi", chinese: "橘子" },
-          { truku: "sibus", syllable: "si-bus", chinese: "甘蔗" }
+          { truku: "phpah", syllable: "ph-pah", chinese: "花", audio: "" },
+          { truku: "spriq", syllable: "sp-riq", chinese: "草", audio: "" },
+          { truku: "qhuni", syllable: "qhu-ni", chinese: "樹", audio: "" },
+          { truku: "rnabaw", syllable: "rna-baw", chinese: "葉子", audio: "" },
+          { truku: "bunga", syllable: "bu-nga", chinese: "地瓜", audio: "" },
+          { truku: "sqmu", syllable: "sq-mu", chinese: "玉米", audio: "" },
+          { truku: "payay", syllable: "pa-yay", chinese: "稻子", audio: "" },
+          { truku: "blbul", syllable: "bl-bul", chinese: "香蕉", audio: "" },
+          { truku: "mami", syllable: "ma-mi", chinese: "橘子", audio: "" },
+          { truku: "sibus", syllable: "si-bus", chinese: "甘蔗", audio: "" }
         ]
       }
-    ];
+    ]/*TOPICS_DATA_END*/;
 
     let currentTopic = 0;
     let currentWordIndex = 0;
     let completed = [false, false, false];
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
 
     // 更新中央看板與下方快速選單
     function updateBoard() {
@@ -327,12 +391,22 @@
       document.getElementById('chinese-word').innerText = word.chinese;
       document.getElementById('tip-message').innerText = '';
 
-      // 產生 10 個單詞的快速跳選小標籤
+      // 根據是否有錄音檔更新播放按鈕文字
+      const playBtn = document.getElementById('play-btn');
+      if (word.audio && word.audio.length > 0) {
+        playBtn.innerText = '🔊 聽老師真人發音';
+        playBtn.style.backgroundColor = '#00897B';
+      } else {
+        playBtn.innerText = '🔔 聽音節提示（尚未錄音）';
+        playBtn.style.backgroundColor = '#0288D1';
+      }
+
+      // 產生快速跳選小標籤（已錄音的單詞會自動加上 🔊 圖示）
       const pillsContainer = document.getElementById('word-pills');
       pillsContainer.innerHTML = '';
       topic.words.forEach((w, idx) => {
         const pill = document.createElement('span');
-        pill.className = 'pill' + (idx === currentWordIndex ? ' current' : '');
+        pill.className = 'pill' + (idx === currentWordIndex ? ' current' : '') + (w.audio ? ' has-audio' : '');
         pill.innerText = `${idx + 1}. ${w.truku}`;
         pill.onclick = () => {
           currentWordIndex = idx;
@@ -346,7 +420,6 @@
     function selectTopic(topicIndex) {
       currentTopic = topicIndex;
       currentWordIndex = 0;
-      
       for (let i = 0; i < topics.length; i++) {
         document.getElementById('card-' + i).classList.remove('active');
         if (!completed[i] && document.getElementById('badge-' + i).innerText === '學習中') {
@@ -357,41 +430,43 @@
       if (!completed[topicIndex]) {
         document.getElementById('badge-' + topicIndex).innerText = '學習中';
       }
-
       updateBoard();
     }
 
-    // 上一個單詞
     function prevWord() {
       const total = topics[currentTopic].words.length;
       currentWordIndex = (currentWordIndex - 1 + total) % total;
       updateBoard();
     }
 
-    // 下一個單詞
     function nextWord() {
       const total = topics[currentTopic].words.length;
       currentWordIndex = (currentWordIndex + 1) % total;
       updateBoard();
     }
 
-    // 播放提示音與顯示拼讀引導
+    // 播放老師真人錄音（若尚未錄音則播放提示音）
     function playPronunciation() {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.3);
-
       const word = topics[currentTopic].words[currentWordIndex];
-      document.getElementById('tip-message').innerText = '🗣️ 請跟著大聲念三遍：' + word.syllable;
+      if (word.audio && word.audio.length > 0) {
+        const audio = new Audio(word.audio);
+        audio.play();
+        document.getElementById('tip-message').innerText = '🗣️ 請跟著老師的發音大聲念三遍：' + word.syllable;
+      } else {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+        document.getElementById('tip-message').innerText = '🗣️ 請跟著拼讀提示大聲念三遍：' + word.syllable;
+      }
     }
 
     // 領取主題星星
@@ -418,7 +493,85 @@
       }
     }
 
-    // 網頁載入時初始化第一站
+    // 開啟或關閉老師錄音模式
+    function toggleTeacherMode() {
+      const studio = document.getElementById('teacher-studio');
+      studio.style.display = (studio.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // 線上麥克風錄音並轉為 Base64 內嵌編碼
+    async function toggleRecording() {
+      const recordBtn = document.getElementById('record-btn');
+      const statusText = document.getElementById('record-status');
+
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          // 使用低位元率壓縮，確保 30 個單詞內嵌進 HTML 依然非常輕巧
+          const options = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+            ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 }
+            : {};
+          mediaRecorder = new MediaRecorder(stream, options);
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = (event) => {
+            if (event.data.size > 0) audioChunks.push(event.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.readAsDataURL(audioBlob);
+            reader.onloadend = () => {
+              const base64Audio = reader.result;
+              topics[currentTopic].words[currentWordIndex].audio = base64Audio;
+              updateBoard();
+              playPronunciation(); // 錄完立刻自動試聽一次
+              statusText.innerText = `✅ 「${topics[currentTopic].words[currentWordIndex].truku}」錄音已暫存！可繼續錄下一個，全部完成後請按「複製含錄音的完整程式碼」。`;
+            };
+            stream.getTracks().forEach(track => track.stop());
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          recordBtn.innerText = '⏹️ 停止並儲存錄音';
+          recordBtn.classList.add('recording');
+          statusText.innerText = '🔴 正在錄音中... 請對著麥克風念出單詞！';
+        } catch (err) {
+          alert('無法開啟麥克風，請確認瀏覽器已允許麥克風權限！');
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        recordBtn.innerText = '🔴 重新錄製此單詞';
+        recordBtn.classList.remove('recording');
+      }
+    }
+
+    // 將所有錄音編碼打包進完整的 index.html 並複製到剪貼簿
+    function exportHtmlWithAudio() {
+      // 複製目前完整網頁 HTML 原始碼，並替換最新的 topics 題庫（含 Base64 音檔）
+      let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      // 清除暫時的動態狀態，確保匯出的是乾淨初始畫面
+      const tempDoc = new DOMParser().parseFromString(fullHtml, 'text/html');
+      tempDoc.getElementById('teacher-studio').style.display = 'none';
+      tempDoc.getElementById('tip-message').innerText = '';
+      
+      let cleanHtml = '<!DOCTYPE html>\n' + tempDoc.documentElement.outerHTML;
+      const updatedTopicsJson = JSON.stringify(topics, null, 2);
+      cleanHtml = cleanHtml.replace(
+        /\/\*TOPICS_DATA_START\*\/[\s\S]*?\/\*TOPICS_DATA_END\*\//,
+        `/*TOPICS_DATA_START*/${updatedTopicsJson}/*TOPICS_DATA_END*/`
+      );
+
+      navigator.clipboard.writeText(cleanHtml).then(() => {
+        alert('🎉 已將包含所有真人錄音的完整 index.html 程式碼複製到剪貼簿了！\n\n請回到 GitHub 的 index.html 編輯器，按 Ctrl+A 全選貼上並按 Commit changes 即可永久儲存！');
+      }).catch(() => {
+        alert('複製失敗，請確認網頁在 HTTPS 安全連線下開啟。');
+      });
+    }
+
+    // 初始化畫面
     updateBoard();
   </script>
 
