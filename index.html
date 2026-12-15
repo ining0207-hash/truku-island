@@ -1,11 +1,134 @@
 <!DOCTYPE html>
-<html>
-<body style="background-color: #E8F5E9;">
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>太魯閣族語學習島</title>
+  <style>
+    /* 1. 整個畫面的背景與字體 */
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      background-color: #E8F5E9;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
 
-  <h1 style="color: #B71C1C;">太魯閣族語學習島</h1>
-  <p style="color: #2E7D32;">從這裡開始設計我的第一個網頁。</p>
+    /* 2. 頂部標題牌 */
+    .header-box {
+      background-color: #FFFFFF;
+      border: 3px solid #B71C1C;
+      border-radius: 20px;
+      padding: 15px;
+      max-width: 600px;
+      margin: 0 auto 25px auto;
+    }
+    h1 {
+      color: #B71C1C;
+      margin: 5px 0;
+    }
 
-  <button onclick="alert('Embiyax su hug! 你好嗎？')">點我打招呼</button>
+    /* 3. 學習看板（點選關卡後顯示單字的地方） */
+    .board {
+      background-color: #FFFDE7;
+      border: 3px dashed #F9A825;
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto 25px auto;
+      min-height: 90px;
+    }
+    .truku-text {
+      font-size: 30px;
+      font-weight: bold;
+      color: #B71C1C;
+      margin: 5px 0;
+    }
+    .chinese-text {
+      font-size: 18px;
+      color: #333333;
+    }
+
+    /* 4. 關卡卡片排列區 */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* 5. 每一張關卡卡片的漂亮外觀 */
+    .card {
+      background-color: #FFFFFF;
+      border: 3px solid #2E7D32;
+      border-radius: 16px;
+      padding: 20px;
+      width: 160px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      background-color: #C8E6C9;
+    }
+    .icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #1B5E20;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部標題 -->
+  <div class="header-box">
+    <div style="color:#B71C1C;">◆ ◇ ◆ ◇ ◆ ◇ ◆</div>
+    <h1>太魯閣族語學習島</h1>
+    <p style="color:#2E7D32; margin:5px 0;">點選下方的島嶼關卡，看看會學到什麼族語！</p>
+  </div>
+
+  <!-- 中央學習看板 -->
+  <div class="board">
+    <div id="lesson-title" style="color:#E65100; font-weight:bold;">👇 請點選下方任一張卡片開始</div>
+    <div id="truku-word" class="truku-text">Embiyax su hug!</div>
+    <div id="chinese-word" class="chinese-text">你好嗎？（準備好了就出發吧！）</div>
+  </div>
+
+  <!-- 關卡卡片區（想增加新關卡，只要複製貼上其中一組 .card 即可） -->
+  <div class="card-container">
+    
+    <div class="card" onclick="showWord('第一站：問候村莊', 'Embiyax su hug!', '你好嗎？')">
+      <div class="icon">🏡</div>
+      <div class="card-title">問候村莊</div>
+    </div>
+
+    <div class="card" onclick="showWord('第二站：森林動物', 'Brihut', '松鼠')">
+      <div class="icon">🐿️</div>
+      <div class="card-title">森林動物</div>
+    </div>
+
+    <div class="card" onclick="showWord('第三站：自然山林', 'Yayung', '溪流 / 河流')">
+      <div class="icon">🏞️</div>
+      <div class="card-title">自然山林</div>
+    </div>
+
+  </div>
+
+  <script>
+    // 把卡片裡的內容送到中央學習看板顯示出來
+    function showWord(title, truku, chinese) {
+      document.getElementById('lesson-title').innerText = title;
+      document.getElementById('truku-word').innerText = truku;
+      document.getElementById('chinese-word').innerText = chinese;
+    }
+  </script>
 
 </body>
 </html>
